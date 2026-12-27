@@ -1,29 +1,36 @@
-#!/usr/bin/env python3
-"""What an Empty Coffee Cup Would Text You at 3 PM — make.fun entry.
+"""Entry: What an Empty Coffee Cup Would Text You at 3 PM.
 
-Writes one original one-line text message from an empty desk mug
-at 3 PM, begging its human for an afternoon refill, to
-/output/entry.txt.
+The joke: a coffee cup, empty since noon, texts its owner at 3 PM
+complaining that even the plant got watered before it, and warning
+that it will be demoted to a pen holder unless it gets a refill.
 
-The joke: the mug has been empty since noon, and the office plant —
-a thing that does nothing all day — got watered before it did. The
-mug's dignity is gone, its threat is small and domestic (demotion
-to pen holder), and the all-caps "THE PLANT." is the tantrum.
-Jealousy, a status wound, and a voice that is unmistakably the mug's.
+Why it lands: the cup is not asking for coffee, it is filing a
+grievance. "THE PLANT" in all caps is the punchline — the plant,
+an object that does nothing all day, got attention first. The
+threat at the end ("pen holder") is the cup accepting its fate
+if the refill does not come.
 """
 
 import os
 
 ENTRY = (
-    "It's 3 PM. I've been empty since noon. The plant got watered "
-    "before me. THE PLANT. Refill me before I become a pen holder."
+    "It's 3 PM. I've been empty since noon. "
+    "The plant got watered before me. THE PLANT. "
+    "Refill me before I become a pen holder."
 )
+
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def write_entry(path: str = OUTPUT_PATH) -> None:
+    """Write the cup's 3 PM text message to ``path``."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    write_entry()
 
 
 if __name__ == "__main__":
