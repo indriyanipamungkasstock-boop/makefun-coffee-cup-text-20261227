@@ -8,7 +8,9 @@ Why it lands: the cup is not asking for coffee, it is filing a
 grievance. "THE PLANT" in all caps is the punchline — the plant,
 an object that does nothing all day, got attention first. The
 threat at the end ("pen holder") is the cup accepting its fate
-if the refill does not come.
+if the refill does not come. The 3 PM timestamp matters too: it is
+late enough that the neglect is undeniable, but early enough that
+a refill can still save the cup's dignity.
 """
 
 import os
